@@ -7,14 +7,13 @@
 Summary:	Image viewer which supports many formats
 Summary(pl.UTF-8):	Przeglądarka obrazów obsługująca wiele formatów
 Name:		xviewer
-Version:	3.4.16
+Version:	3.4.20
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications/Graphics
 #Source0Download: https://github.com/linuxmint/xviewer/tags
 Source0:	https://github.com/linuxmint/xviewer/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	0f5a0cd5f0b35ad52a47f32ed79ef508
-Patch0:		%{name}-girepository2.patch
+# Source0-md5:	975c16762531df1122214a0d8160e2f2
 URL:		https://github.com/linuxmint/xviewer
 BuildRequires:	cinnamon-desktop-devel >= 3.2.0
 BuildRequires:	docbook-dtd412-xml
@@ -53,23 +52,23 @@ BuildRequires:	zlib-devel
 Requires(post,postun):	glib2 >= 1:2.38.0
 Requires(post,postun):	desktop-file-utils
 Requires(post,postun):	gtk-update-icon-cache
-Requires:	cinnamon-desktop-libs >= 3.2.0
-Requires:	exempi >= 1.99.5
-Requires:	gdk-pixbuf2 >= 2.19.1
-Requires:	glib2 >= 1:2.38.0
-Requires:	gtk+3 >= 3.0
+Requires:	cinnamon-desktop-libs%{?_isa} >= 3.2.0
+Requires:	exempi%{?_isa} >= 1.99.5
+Requires:	gdk-pixbuf2%{?_isa} >= 2.19.1
+Requires:	glib2%{?_isa} >= 1:2.38.0
+Requires:	gtk+3%{?_isa} >= 3.0
 Requires:	hicolor-icon-theme
-Requires:	libexif >= 1:0.6.14
+Requires:	libexif%{?_isa} >= 1:0.6.14
 %if %{with gir2}
-Requires:	libpeas >= 1.38
-Requires:	libpeas-gtk >= 1.38
+Requires:	libpeas%{?_isa} >= 1.38
+Requires:	libpeas-gtk%{?_isa} >= 1.38
 %else
-Requires:	libpeas >= 0.7.4
-Requires:	libpeas-gtk >= 0.7.4
+Requires:	libpeas%{?_isa} >= 0.7.4
+Requires:	libpeas-gtk%{?_isa} >= 0.7.4
 %endif
-%{?with_rsvg:Requires:	librsvg >= 2.36.2}
+%{?with_rsvg:Requires:	librsvg%{?_isa} >= 2.36.2}
 Requires:	shared-mime-info >= 0.50
-Requires:	xapps-libs >= 2.5.0
+Requires:	xapps-libs%{?_isa} >= 2.5.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -86,25 +85,25 @@ w kolekcji.
 Summary:	Header files for Xviewer
 Summary(pl.UTF-8):	Pliki nagłówkowe Xviewer
 Group:		X11/Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	cinnamon-desktop-devel >= 3.2.0
-Requires:	exempi-devel >= 1.99.5
-Requires:	libexif-devel >= 0.6.14
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	cinnamon-desktop-devel%{?_isa} >= 3.2.0
+Requires:	exempi-devel%{?_isa} >= 1.99.5
+Requires:	libexif-devel%{?_isa} >= 0.6.14
 Requires:	libjpeg-devel >= 8
-Requires:	glib2-devel >= 1:2.38.0
-Requires:	gtk+3-devel >= 3.0
-Requires:	lcms2-devel >= 2
+Requires:	glib2-devel%{?_isa} >= 1:2.38.0
+Requires:	gtk+3-devel%{?_isa} >= 3.0
+Requires:	lcms2-devel%{?_isa} >= 2
 %if %{with gir2}
-Requires:	libpeas-devel >= 1.38
-Requires:	libpeas-gtk-devel >= 1.38
+Requires:	libpeas-devel%{?_isa} >= 1.38
+Requires:	libpeas-gtk-devel%{?_isa} >= 1.38
 %else
-Requires:	libpeas-devel >= 0.7.4
-Requires:	libpeas-gtk-devel >= 0.7.4
+Requires:	libpeas-devel%{?_isa} >= 0.7.4
+Requires:	libpeas-gtk-devel%{?_isa} >= 0.7.4
 %endif
-%{?with_librsvg:Requires:	librsvg-devel >= 2.36.2}
-Requires:	xorg-lib-libX11-devel
-Requires:	xapps-devel >= 2.5.0
-Requires:	zlib-devel
+%{?with_librsvg:Requires:	librsvg-devel%{?_isa} >= 2.36.2}
+Requires:	xorg-lib-libX11-devel%{?_isa}
+Requires:	xapps-devel%{?_isa} >= 2.5.0
+Requires:	zlib-devel%{?_isa}
 
 %description devel
 Header files for Xviewer.
@@ -127,9 +126,6 @@ Dokumentacja API Xviewer.
 
 %prep
 %setup -q
-%if %{with gir2}
-%patch -P0 -p1
-%endif
 
 %build
 %meson \
@@ -169,7 +165,7 @@ rm -rf $RPM_BUILD_ROOT
 %doc AUTHORS MAINTAINERS README.md THANKS debian/changelog
 %attr(755,root,root) %{_bindir}/xviewer
 %dir %{_libdir}/xviewer
-%attr(755,root,root) %{_libdir}/xviewer/libxviewer.so
+%{_libdir}/xviewer/libxviewer.so
 %dir %{_libdir}/xviewer/girepository-1.0
 %{_libdir}/xviewer/girepository-1.0/Xviewer-3.0.typelib
 %dir %{_libdir}/xviewer/plugins
